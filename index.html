@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLIS — Energia Viitorului, Construită în România</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #f5a623;
+      --gold-light: #fbbf47;
+      --gold-dim: rgba(245,166,35,0.15);
+      --navy: #060c1a;
+      --navy-2: #0d1628;
+      --navy-3: #121e35;
+      --slate: #1e2d4a;
+      --muted: #8fa3c0;
+      --white: #f0f4ff;
+      --border: rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6vw;
+      height: 72px;
+      background: rgba(6,12,26,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: .18em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: .45rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: background .2s, transform .15s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    canvas#solar {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 0 6vw;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 99px;
+      padding: .35rem .9rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(1.4); }
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold), #ff9c36, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 580px;
+      margin-bottom: 2.4rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      padding: .85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 0 0 rgba(245,166,35,0);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245,166,35,0.35);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      padding: .85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .15s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      z-index: 2;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollAnim 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollAnim {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── STATS ── */
+    #stats {
+      padding: 5rem 6vw;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-cell {
+      background: var(--navy-2);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -.02em;
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 6vw; }
+    .section-label {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 1.2rem;
+    }
+    .section-body {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 580px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--navy-2); }
+    .services-head {
+      max-width: 580px;
+      margin-bottom: 4rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--navy-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .service-card:hover {
+      border-color: rgba(245,166,35,0.25);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245,166,35,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.6rem;
+    }
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .8rem;
+      letter-spacing: -.01em;
+    }
+    .service-card p {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+    }
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .service-list li {
+      font-size: .82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+    }
+    .service-list li::before {
+      content: '→';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    /* ── MISSION ── */
+    #mission {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .mission-visual {
+      position: relative;
+    }
+    .sun-ring {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .sun-ring svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── VALUES ── */
+    #values { background: var(--navy-2); }
+    .values-head {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+    }
+    .values-head .section-body { margin: 0 auto; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.2rem;
+    }
+    .value-card {
+      background: var(--navy-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 1.4rem;
+      text-align: center;
+      transition: border-color .3s, transform .3s;
+    }
+    .value-card:hover {
+      border-color: rgba(245,166,35,0.3);
+      transform: translateY(-4px);
+    }
+    .value-icon {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .value-card h4 {
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: .6rem;
+      letter-spacing: .02em;
+    }
+    .value-card p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── PROCESS ── */
+    #process { position: relative; }
+    .process-head {
+      max-width: 560px;
+      margin-bottom: 4rem;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      z-index: 0;
+    }
+    .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 .6rem;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--navy-2);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0 auto 1.2rem;
+      letter-spacing: .06em;
+    }
+    .step h4 {
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    .step p {
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── TAGLINES ── */
+    #tagline {
+      background: linear-gradient(135deg, #0d1628 0%, #0f1e3a 50%, #0d1628 100%);
+      text-align: center;
+      padding: 8rem 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+    #tagline::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60vw; height: 60vw;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .tagline-main {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .tagline-main span { color: var(--gold); }
+    .taglines-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .8rem;
+      margin-top: 2.5rem;
+    }
+    .tl-chip {
+      background: var(--gold-dim);
+      border: 1px solid rgba(245,166,35,0.2);
+      border-radius: 99px;
+      padding: .5rem 1.2rem;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .03em;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background: var(--navy-2);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    #cta h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+    }
+    #cta h2 span { color: var(--gold); }
+    #cta p {
+      color: var(--muted);
+      margin-top: .8rem;
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+    .cta-actions { display: flex; gap: 1rem; flex-direction: column; min-width: 200px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 4rem 6vw 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand p {
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: .8rem;
+      max-width: 280px;
+    }
+    .footer-col h5 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li + li { margin-top: .55rem; }
+    .footer-col ul li a {
+      font-size: .84rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: repeat(3, 1fr); }
+      .process-steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+      .process-steps::before { display: none; }
+      #mission { grid-template-columns: 1fr; gap: 3rem; }
+      .sun-ring { max-width: 340px; }
+      #stats { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      #cta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 5vw; }
+      .nav-links { display: none; }
+      section { padding: 5rem 5vw; }
+      .services-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      #stats { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">SOL<span>IS</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Servicii</a></li>
+    <li><a href="#mission">Misiune</a></li>
+    <li><a href="#process">Proces</a></li>
+    <li><a href="#values">Valori</a></li>
+    <li><a href="#cta" class="nav-cta">Consultanță Gratuită</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="solar"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">Energie regenerabilă · România</div>
+    <h1 class="hero-title">
+      Transformăm<br/>soarele în<br/><em>valoare reală.</em>
+    </h1>
+    <p class="hero-sub">
+      Panouri solare, soluții fotovoltaice și proiecte de energie regenerabilă pentru clienți rezidențiali, companii și investitori. Independență energetică. Costuri predictibile. Viitor sustenabil.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Solicită consultanță</a>
+      <a href="#services" class="btn-ghost">Explorează serviciile</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-cell reveal">
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">Proiecte finalizate</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num" data-target="12" data-suffix="MW">0</div>
+    <div class="stat-label">Capacitate instalată</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num" data-target="98" data-suffix="%">0</div>
+    <div class="stat-label">Clienți mulțumiți</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num" data-target="15" data-suffix=" ani">0</div>
+    <div class="stat-label">Garanție sistem</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-head reveal">
+    <span class="section-label">Ce oferim</span>
+    <h2 class="section-title">Soluții complete<br/>pentru fiecare nevoie</h2>
+    <p class="section-body">De la analiza consumului și proiectare, până la implementare, finanțare și mentenanță — suntem partenerul tău strategic pentru tranziția energetică.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></div>
+      <h3>Rezidențial</h3>
+      <p>Independență energetică pentru locuința ta. Reduceri semnificative la factura de curent și valoare adăugată proprietății.</p>
+      <ul class="service-list">
+        <li>Audit energetic gratuit</li>
+        <li>Proiectare și dimensionare sistem</li>
+        <li>Instalare completă turnkey</li>
+        <li>Monitorizare și mentenanță</li>
+        <li>Acces la finanțare și subvenții</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.1s">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><rect x="2" y="6" width="20" height="15" rx="1"/><path d="M12 6V4M8 6V4M16 6V4"/><line x1="8" y1="11" x2="8" y2="15"/><line x1="12" y1="11" x2="12" y2="15"/><line x1="16" y1="11" x2="16" y2="15"/></svg></div>
+      <h3>Comercial & Industrial</h3>
+      <p>Optimizarea costurilor energetice pentru companii. Soluții scalabile care se adaptează nevoilor afacerii tale.</p>
+      <ul class="service-list">
+        <li>Analiza profilului de consum</li>
+        <li>Sisteme de stocare energie</li>
+        <li>Integrare în rețeaua existentă</li>
+        <li>Raportare carbon footprint</li>
+        <li>Structuri de finanțare corporate</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.2s">
+      <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <h3>Investitori & Dezvoltatori</h3>
+      <p>Proiecte fotovoltaice atent dezvoltate, pregătite pentru investiție sau tranzacție. Randamente clare, risc controlat.</p>
+      <ul class="service-list">
+        <li>Proiecte ready-to-build</li>
+        <li>Due diligence complet</li>
+        <li>Avize și autorizații incluse</li>
+        <li>Modele financiare detaliate</li>
+        <li>Consultanță exit & vânzare</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="mission-text reveal">
+    <span class="section-label">Misiune & Viziune</span>
+    <h2 class="section-title">O Românie care<br/>produce energia<br/>de mâine, azi.</h2>
+    <p class="section-body" style="margin-bottom:2rem">
+      Să accelerăm tranziția României către energie curată prin soluții solare accesibile, eficiente și transparente, care oferă clienților independență energetică și valoare economică pe termen lung.
+    </p>
+    <p class="section-body">
+      <strong style="color:var(--white)">Viziunea noastră:</strong> o Românie în care energia regenerabilă devine standardul principal pentru locuințe, afaceri și investiții sustenabile.
+    </p>
+    <div style="margin-top:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+      <div style="text-align:center">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--gold);letter-spacing:-.02em">25%</div>
+        <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem">Economie medie factură</div>
+      </div>
+      <div style="width:1px;background:var(--border)"></div>
+      <div style="text-align:center">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--gold);letter-spacing:-.02em">6 ani</div>
+        <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem">Amortizare medie</div>
+      </div>
+      <div style="width:1px;background:var(--border)"></div>
+      <div style="text-align:center">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--gold);letter-spacing:-.02em">30 ani</div>
+        <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem">Durată de viață sistem</div>
+      </div>
+    </div>
+  </div>
+  <div class="mission-visual reveal" style="transition-delay:.15s">
+    <div class="sun-ring">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#f5a623" stop-opacity=".9"/>
+            <stop offset="40%" stop-color="#f5a623" stop-opacity=".3"/>
+            <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="blur">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+        </defs>
+        <!-- Outer glow -->
+        <circle cx="200" cy="200" r="160" fill="url(#sunGlow)" filter="url(#blur)" opacity=".5"/>
+        <!-- Orbit rings -->
+        <circle cx="200" cy="200" r="155" fill="none" stroke="rgba(245,166,35,0.12)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="125" fill="none" stroke="rgba(245,166,35,0.15)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="95"  fill="none" stroke="rgba(245,166,35,0.2)"  stroke-width="1"/>
+        <!-- Rotating dashed ring -->
+        <circle cx="200" cy="200" r="155" fill="none" stroke="rgba(245,166,35,0.4)" stroke-width="1.5"
+          stroke-dasharray="8 16">
+          <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="20s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="200" cy="200" r="125" fill="none" stroke="rgba(245,166,35,0.3)" stroke-width="1"
+          stroke-dasharray="4 12">
+          <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="14s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Center sun -->
+        <circle cx="200" cy="200" r="58" fill="#f5a623" opacity=".15"/>
+        <circle cx="200" cy="200" r="46" fill="#f5a623" opacity=".25"/>
+        <circle cx="200" cy="200" r="34" fill="#f5a623" opacity=".7"/>
+        <circle cx="200" cy="200" r="22" fill="#f5a623"/>
+        <!-- Solar rays -->
+        <g stroke="#f5a623" stroke-width="2" stroke-linecap="round" opacity=".5">
+          <line x1="200" y1="160" x2="200" y2="148">
+            <animate attributeName="y2" values="148;144;148" dur="2s" repeatCount="indefinite"/>
+          </line>
+          <line x1="200" y1="240" x2="200" y2="252">
+            <animate attributeName="y2" values="252;256;252" dur="2s" repeatCount="indefinite"/>
+          </line>
+          <line x1="160" y1="200" x2="148" y2="200">
+            <animate attributeName="x2" values="148;144;148" dur="2s" repeatCount="indefinite"/>
+          </line>
+          <line x1="240" y1="200" x2="252" y2="200">
+            <animate attributeName="x2" values="252;256;252" dur="2s" repeatCount="indefinite"/>
+          </line>
+          <line x1="172" y1="172" x2="164" y2="164">
+            <animate attributeName="x2" values="164;160;164" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="y2" values="164;160;164" dur="2.4s" repeatCount="indefinite"/>
+          </line>
+          <line x1="228" y1="172" x2="236" y2="164">
+            <animate attributeName="x2" values="236;240;236" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="y2" values="164;160;164" dur="2.4s" repeatCount="indefinite"/>
+          </line>
+          <line x1="172" y1="228" x2="164" y2="236">
+            <animate attributeName="x2" values="164;160;164" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="y2" values="236;240;236" dur="2.4s" repeatCount="indefinite"/>
+          </line>
+          <line x1="228" y1="228" x2="236" y2="236">
+            <animate attributeName="x2" values="236;240;236" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="y2" values="236;240;236" dur="2.4s" repeatCount="indefinite"/>
+          </line>
+        </g>
+        <!-- Orbiting dot -->
+        <circle r="5" fill="var(--gold-light)">
+          <animateMotion dur="8s" repeatCount="indefinite">
+            <mpath href="#orbit1"/>
+          </animateMotion>
+        </circle>
+        <circle r="3.5" fill="#fff" opacity=".7">
+          <animateMotion dur="5s" repeatCount="indefinite" begin="-2s">
+            <mpath href="#orbit2"/>
+          </animateMotion>
+        </circle>
+        <path id="orbit1" d="M 200 45 A 155 155 0 0 1 355 200 A 155 155 0 0 1 200 355 A 155 155 0 0 1 45 200 A 155 155 0 0 1 200 45" fill="none"/>
+        <path id="orbit2" d="M 200 75 A 125 125 0 0 1 325 200 A 125 125 0 0 1 200 325 A 125 125 0 0 1 75 200 A 125 125 0 0 1 200 75" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="values-head reveal">
+    <span class="section-label">Valorile noastre</span>
+    <h2 class="section-title">Principiile care<br/>ghidează fiecare decizie</h2>
+    <p class="section-body">Nu vândem doar panouri solare. Construim relații bazate pe transparență, performanță și angajament față de un viitor mai curat.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h4>Transparență</h4>
+      <p>Explicăm clar fiecare etapă, cost și beneficiu — fără surprize.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.08s">
+      <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <h4>Performanță</h4>
+      <p>Alegem soluții tehnice eficiente și durabile, testate în condiții reale.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.16s">
+      <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+      <h4>Sustenabilitate</h4>
+      <p>Contribuim activ la reducerea impactului asupra mediului înconjurător.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.24s">
+      <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h4>Încredere</h4>
+      <p>Construim relații pe termen lung cu clienții și partenerii noștri.</p>
+    </div>
+    <div class="value-card reveal" style="transition-delay:.32s">
+      <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14z"/></svg></div>
+      <h4>Inovație Practică</h4>
+      <p>Folosim tehnologia pentru rezultate concrete, nu doar pentru imagine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-head reveal">
+    <span class="section-label">Cum lucrăm</span>
+    <h2 class="section-title">De la idee la<br/>independență energetică</h2>
+    <p class="section-body">Un proces simplu, transparent și complet gestionat de echipa noastră — tu nu trebuie să te ocupi de nimic.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4>Consultanță</h4>
+      <p>Analizăm nevoile, consumul și obiectivele tale energetice.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.08s">
+      <div class="step-num">02</div>
+      <h4>Audit & Proiectare</h4>
+      <p>Dimensionăm sistemul optim și creăm proiectul tehnic complet.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.16s">
+      <div class="step-num">03</div>
+      <h4>Avize & Finanțare</h4>
+      <p>Gestionăm toate autorizațiile și identificăm soluțiile de finanțare.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.24s">
+      <div class="step-num">04</div>
+      <h4>Instalare</h4>
+      <p>Echipa noastră certificată instalează sistemul la standarde premium.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.32s">
+      <div class="step-num">05</div>
+      <h4>Conectare & Testare</h4>
+      <p>Conectăm la rețea, testăm și livrăm sistemul funcțional.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.4s">
+      <div class="step-num">06</div>
+      <h4>Monitorizare</h4>
+      <p>Urmărim performanța în timp real și asigurăm mentenanța preventivă.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE -->
+<section id="tagline">
+  <p class="tagline-main reveal">
+    "Energia viitorului,<br/><span>construită în România.</span>"
+  </p>
+  <p style="color:var(--muted);font-size:.92rem;max-width:480px;margin:0 auto;line-height:1.8" class="reveal">
+    Un brand românesc dedicat energiei viitorului, creat pentru oameni, companii și investitori care transformă sustenabilitatea într-o decizie inteligentă.
+  </p>
+  <div class="taglines-row reveal">
+    <span class="tl-chip">Transformăm soarele în valoare</span>
+    <span class="tl-chip">Independență energetică</span>
+    <span class="tl-chip">De la soare la investiție</span>
+    <span class="tl-chip">Proiecte regenerabile. Energie reală.</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <h2>Gata să faci tranziția?<br/><span>Hai să vorbim.</span></h2>
+    <p>Consultanță gratuită fără nicio obligație. Îți arătăm exact cât poți economisi și care este cea mai bună soluție pentru tine.</p>
+  </div>
+  <div class="cta-actions reveal" style="transition-delay:.15s">
+    <a href="tel:+40700000000" class="btn-primary" style="text-align:center">Sună acum</a>
+    <a href="mailto:contact@solis.ro" class="btn-ghost" style="text-align:center">Trimite un email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">SOL<span>IS</span></a>
+      <p>Partenerul tău strategic pentru tranziția energetică din România. Soluții fotovoltaice performante, transparente și orientate spre rezultate.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Servicii</h5>
+      <ul>
+        <li><a href="#">Panouri solare rezidențial</a></li>
+        <li><a href="#">Soluții comerciale</a></li>
+        <li><a href="#">Proiecte fotovoltaice</a></li>
+        <li><a href="#">Consultanță & audit</a></li>
+        <li><a href="#">Mentenanță & service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Companie</h5>
+      <ul>
+        <li><a href="#">Despre noi</a></li>
+        <li><a href="#">Proiecte realizate</a></li>
+        <li><a href="#">Parteneri</a></li>
+        <li><a href="#">Cariere</a></li>
+        <li><a href="#">Blog & resurse</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">București, România</a></li>
+        <li><a href="tel:+40700000000">+40 700 000 000</a></li>
+        <li><a href="mailto:contact@solis.ro">contact@solis.ro</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 SOLIS România. Toate drepturile rezervate.</span>
+    <div class="footer-legal">
+      <a href="#">Politică confidențialitate</a>
+      <a href="#">Termeni și condiții</a>
+      <a href="#">GDPR</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CANVAS SOLAR ANIMATION ──
+(function() {
+  const canvas = document.getElementById('solar');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], rays = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.size = Math.random() * 1.5 + .3;
+      this.opacity = Math.random() * .5 + .1;
+      this.speed = Math.random() * .3 + .05;
+      this.drift = (Math.random() - .5) * .2;
+    }
+    update() {
+      this.y -= this.speed;
+      this.x += this.drift;
+      this.opacity -= .0008;
+      if (this.y < -10 || this.opacity <= 0) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245,166,35,${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+  // sun position: right-center area
+  const SX = () => W * .78;
+  const SY = () => H * .38;
+
+  let t = 0;
+  function loop() {
+    t += .008;
+    ctx.clearRect(0, 0, W, H);
+
+    // background gradient
+    const bg = ctx.createRadialGradient(SX(), SY(), 0, SX(), SY(), W * .55);
+    bg.addColorStop(0, 'rgba(245,166,35,0.07)');
+    bg.addColorStop(1, 'transparent');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // grid lines
+    ctx.strokeStyle = 'rgba(245,166,35,0.04)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 60) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 60) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // sun rings
+    const sx = SX(), sy = SY();
+    for (let i = 5; i > 0; i--) {
+      const r = 60 + i * 38;
+      const alpha = .06 - i * .01;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + Math.sin(t + i) * 6, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(245,166,35,${alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    // sun core glow
+    const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60);
+    sg.addColorStop(0, 'rgba(255,200,80,0.55)');
+    sg.addColorStop(.5, 'rgba(245,166,35,0.2)');
+    sg.addColorStop(1, 'transparent');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(sx, sy, 60, 0, Math.PI * 2); ctx.fill();
+
+    // rays
+    const rayCount = 12;
+    for (let i = 0; i < rayCount; i++) {
+      const angle = (i / rayCount) * Math.PI * 2 + t * .3;
+      const len = 120 + Math.sin(t * 2 + i) * 30;
+      const x2 = sx + Math.cos(angle) * len;
+      const y2 = sy + Math.sin(angle) * len;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(x2, y2);
+      ctx.strokeStyle = `rgba(245,166,35,${.07 + Math.sin(t + i * .5) * .03})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ── INTERSECTION OBSERVER REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: .12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '+';
+  const dur = 1800;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(ease * target) + (p === 1 ? suffix : '');
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num[data-target]').forEach(animateCounter);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .3 });
+document.getElementById('stats') && statsObs.observe(document.getElementById('stats'));
+</script>
+</body>
+</html>
